@@ -1,0 +1,24 @@
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: kafka
+  namespace: stern
+  labels:
+    strimzi.io/cluster: rfid-cluster
+spec:
+  replicas: 1   # 🔥 scale down
+
+  roles:
+    - broker
+    - controller
+
+  storage:
+    type: ephemeral
+
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "200m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"

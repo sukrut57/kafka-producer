@@ -1,0 +1,10 @@
+apiVersion : kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: impinj-io
+  namespace: stern
+  labels:
+    strimzi.io/cluster: rfid-cluster
+spec:
+  partitions: 4
+  replicas: 1 #one broker available

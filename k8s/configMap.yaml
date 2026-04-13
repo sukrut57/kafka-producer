@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kafka-config
+  namespace: bow
+data:
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "rfid-cluster-kafka-bootstrap.stern.svc:9092"
+  SPRING_KAFKA_CONSUMER_GROUP_ID: "impinj-group1"
+  SPRING_KAFKA_CONSUMER_AUTO_OFFSET_RESET: "earliest"
+  KAFKA_TOPIC: "impinj-io"
